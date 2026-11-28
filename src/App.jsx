@@ -994,11 +994,11 @@ export default function App() {
   };
 
   const navLinks = [
-    { label: 'Home', href: '#top', hasPlus: true },
-    { label: 'About', href: '#about', hasPlus: true },
-    { label: 'Product', href: '#product', hasPlus: false },
-    { label: 'Supply & Export', href: '#supply', hasPlus: false },
-    { label: 'Bulk Orders', href: '#quote', hasPlus: false },
+    { label: 'Home', href: '#top' },
+    { label: 'About', href: '#about' },
+    { label: 'Product', href: '#product' },
+    { label: 'Supply & Export', href: '#supply' },
+    { label: 'Bulk Orders', href: '#quote' },
   ];
 
   const handleCardMouseMove = (e) => {
@@ -1069,7 +1069,6 @@ export default function App() {
                 className="inline-flex items-center gap-1 transition-colors hover:text-[#d9a400]"
               >
                 <span>{item.label}</span>
-                {item.hasPlus && <span className="text-xs text-slate-400">+</span>}
               </a>
             ))}
           </nav>
@@ -1118,7 +1117,6 @@ export default function App() {
                   className="flex items-center justify-between rounded-xl px-3 py-2 transition hover:bg-[#ffc200]/15 hover:text-slate-900"
                 >
                   <span>{item.label}</span>
-                  {item.hasPlus && <span className="text-xs text-slate-400">+</span>}
                 </a>
               ))}
               <a
