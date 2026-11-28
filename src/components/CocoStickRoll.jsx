@@ -210,6 +210,7 @@ export default function CocoStickRoll() {
     return () => cancelAnimationFrame(frame);
   }, [modelReady]);
 
+  /*
   useEffect(() => {
     const stage = stageRef.current;
     const track = trackRef.current;
@@ -339,6 +340,7 @@ export default function CocoStickRoll() {
       release();
     };
   }, []);
+  */
 
   return (
     <section id="get-started" aria-labelledby="get-started-heading" className="mx-4  scroll-mt-20 rounded-2xl bg-[#efeee8] px-[5%] pb-5 pt-14 text-[#292929] sm:rounded-3xl sm:pb-16 sm:pt-20">
@@ -352,7 +354,7 @@ export default function CocoStickRoll() {
         </h2>
       </div>
 
-      <div ref={trackRef} className={`mx-auto max-w-5xl [--stage-height:240px] sm:[--stage-height:360px] lg:[--stage-height:420px] ${modelReady ? 'min-h-[calc(var(--stage-height)+115vh)] motion-reduce:min-h-0' : ''}`}>
+      {/* <div ref={trackRef} className={`mx-auto max-w-5xl [--stage-height:240px] sm:[--stage-height:360px] lg:[--stage-height:420px] ${modelReady ? 'min-h-[calc(var(--stage-height)+115vh)] motion-reduce:min-h-0' : ''}`}>
         <div ref={stageRef} className="sticky top-[18vh] h-[var(--stage-height)] w-full overflow-hidden rounded-2xl motion-reduce:static">
           {modelReady ? (
             <span className="sr-only">3D animation of a coco-stick bundle loading onto a lorry</span>
@@ -360,12 +362,12 @@ export default function CocoStickRoll() {
             <img src="/images/product-bundles.jpg" alt="Bundle of processed coconut broom sticks" loading="lazy" className="h-full w-full object-cover" />
           )}
         </div>
-      </div>
+      </div> */}
 
       <div id="delivery-details" className="relative isolate -mx-[5vw] overflow-hidden px-[5vw] pt-10 sm:pt-16">
-        <h3 className="page-text-reveal relative z-10 text-center text-3xl font-medium tracking-tight sm:text-5xl">
+        {/* <h3 className="page-text-reveal relative z-10 text-center text-3xl font-medium tracking-tight sm:text-5xl">
           Packed for bulk delivery
-        </h3>
+        </h3> */}
 
         <svg aria-hidden="true" viewBox="0 0 1200 440" preserveAspectRatio="none" className="delivery-routes pointer-events-none absolute inset-x-0 top-0 h-full w-full">
           <path d="M-48 280C155 280 248 232 402 232S626 291 798 291 1027 240 1248 240" fill="none" stroke="#ddd6c4" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />

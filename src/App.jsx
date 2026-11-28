@@ -224,6 +224,7 @@ export default function App() {
     const productAnchors = [...productArcSvg.parentElement.querySelectorAll('.product-card-anchor')];
 
     const updateProductArc = () => {
+      if (!productAnchors[0]?.offsetParent || !productAnchors[1]?.offsetParent) return;
       const bounds = productArcSvg.getBoundingClientRect();
       const anchors = productAnchors.map((anchor) => {
         const dot = anchor.getBoundingClientRect();
@@ -660,6 +661,7 @@ export default function App() {
       }, ({ conditions }) => {
         const { wide, tall } = conditions;
         const details = document.querySelector('#delivery-details');
+        if (!details) return;
         const photo = details.querySelector('.delivery-photo');
         const cards = [...details.querySelectorAll('.delivery-card')];
         const routes = details.querySelector('.delivery-routes');
