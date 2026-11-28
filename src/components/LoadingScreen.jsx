@@ -22,7 +22,6 @@ export default function LoadingScreen({ onComplete }) {
       const pathEl = routePathRef.current;
       const dotEl = dotRef.current;
 
-      // Animate dot gliding along the curved line
       if (pathEl && dotEl) {
         const len = pathEl.getTotalLength();
         const tracker = { p: 0 };
@@ -50,7 +49,6 @@ export default function LoadingScreen({ onComplete }) {
         },
       });
 
-      // 1. Slanted brand bars shoot in
       tl.from('.loader-bar', {
         scaleX: 0,
         transformOrigin: 'left center',
@@ -58,7 +56,6 @@ export default function LoadingScreen({ onComplete }) {
         stagger: 0.08,
         ease: 'power3.out',
       })
-        // 2. Brand letters rise out of masked line
         .from(
           '.loader-char',
           {
@@ -70,7 +67,6 @@ export default function LoadingScreen({ onComplete }) {
           },
           '-=0.25'
         )
-        // 3. Subtitle fades in
         .from(
           '.loader-sub',
           {
@@ -81,7 +77,6 @@ export default function LoadingScreen({ onComplete }) {
           },
           '-=0.2'
         )
-        // 4. Center content fades gently before curtains split
         .to(centerWrapRef.current, {
           opacity: 0,
           scale: 0.96,
@@ -89,7 +84,6 @@ export default function LoadingScreen({ onComplete }) {
           delay: 0.25,
           ease: 'power2.in',
         })
-        // 5. Dual split curtains part open (top up, bottom down)
         .to(topCurtainRef.current, {
           yPercent: -100,
           duration: 0.7,
@@ -121,7 +115,6 @@ export default function LoadingScreen({ onComplete }) {
       aria-label="Loading Sans Export"
       className="pointer-events-auto fixed inset-0 z-[100] flex items-center justify-center overflow-hidden"
     >
-      {/* Top & Bottom Split Curtains */}
       <div
         ref={topCurtainRef}
         aria-hidden="true"
@@ -133,19 +126,16 @@ export default function LoadingScreen({ onComplete }) {
         className="absolute inset-x-0 bottom-0 h-1/2 bg-[#1a1916]"
       />
 
-      {/* Center Kinetic Brand Lockup */}
       <div
         ref={centerWrapRef}
         className="relative z-10 flex flex-col items-center px-6 text-center text-[#f0efe9]"
       >
-        {/* 3 Slanted Sticks Mark */}
         <div className="mb-5 flex flex-col items-center gap-1.5" aria-hidden="true">
           <span className="loader-bar block h-1.5 w-12 -skew-x-12 rounded-full bg-[#ffc200]" />
           <span className="loader-bar block h-1.5 w-9 -skew-x-12 rounded-full bg-[#ffc200]/85" />
           <span className="loader-bar block h-1.5 w-6 -skew-x-12 rounded-full bg-[#ffc200]/70" />
         </div>
 
-        {/* Masked Kinetic Wordmark */}
         <div className="overflow-hidden py-1">
           <p className="text-3xl font-bold tracking-[0.16em] text-[#f0efe9] sm:text-5xl">
             {title.split('').map((char, idx) => (
@@ -156,7 +146,6 @@ export default function LoadingScreen({ onComplete }) {
           </p>
         </div>
 
-        {/* Curved Route + Moving Dot */}
         <svg
           aria-hidden="true"
           viewBox="0 0 260 44"

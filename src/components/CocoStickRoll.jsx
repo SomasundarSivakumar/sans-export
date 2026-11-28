@@ -332,7 +332,6 @@ export default function CocoStickRoll() {
         renderer.domElement.remove();
       };
     }).catch(() => {
-      // The product photo remains visible if the 3D module cannot load.
     });
 
     return () => {

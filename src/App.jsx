@@ -271,7 +271,6 @@ export default function App() {
         clearProps: 'transform,opacity',
       });
 
-      // Hero headline word-by-word kinetic reveal
       gsap.fromTo(
         '.hero-word',
         { y: 18, opacity: 0, color: '#ffc200' },
@@ -287,7 +286,6 @@ export default function App() {
         }
       );
 
-      // Scroll-triggered word-by-word color sweep reveal
       const scrollWords = gsap.utils.toArray('.scroll-reveal-word');
       if (scrollWords.length) {
         const tl = gsap.timeline({
@@ -322,7 +320,6 @@ export default function App() {
         );
       }
 
-      // About stats intro text, cards, sparklines, and counters
       const statsTl = gsap.timeline({
         scrollTrigger: {
           trigger: '.about-stats-col',
@@ -398,7 +395,6 @@ export default function App() {
         );
       });
 
-      // About right-side 5 stacked images sliding in from the side on scroll
       const stackCards = gsap.utils.toArray('.about-stack-card');
       if (stackCards.length > 1) {
         gsap.set(stackCards[0], { xPercent: 0, scale: 1, opacity: 1 });
@@ -454,7 +450,6 @@ export default function App() {
             );
         });
       }
-      // Top-left & bottom-right exact arc draw-in (2s on scroll)
       [leftArcPathRef.current, rightArcPathRef.current].forEach((arcEl) => {
         if (!arcEl) return;
         const drawLen = arcEl.getTotalLength();
@@ -474,7 +469,6 @@ export default function App() {
         });
       });
 
-      // WHO WE SERVE (#supply) wave draw + staggered brick cards
       const serveWave = serveWaveRef.current;
       if (serveWave) {
         const waveLen = serveWave.getTotalLength();
@@ -522,7 +516,6 @@ export default function App() {
         },
       });
 
-      // OUR PRODUCT & QUALITY (#quality) scroll reveal + parallax + wave draw
       gsap.from('.quality-reveal', {
         y: 28,
         opacity: 0,
@@ -600,7 +593,6 @@ export default function App() {
         });
       }
 
-      // OUR PRODUCT (#our-product) background arc + parallax cards
       gsap.from('.product-text-reveal', {
         y: 26,
         opacity: 0,
@@ -748,7 +740,6 @@ export default function App() {
         },
       });
 
-      // DOMESTIC SUPPLY AND EXPORT (#domestic-export)
       gsap.from('.domestic-reveal', {
         y: 26,
         opacity: 0,
@@ -823,7 +814,6 @@ export default function App() {
         });
       });
 
-      // Quote section golden route dash glide
       gsap.utils.toArray('.quote-route-glide').forEach((routePath, idx) => {
         gsap.fromTo(
           routePath,
@@ -838,7 +828,6 @@ export default function App() {
       });
     }, rootRef);
 
-    // Side curved arcs: normal continuous motion + faster on scroll (smooth fade at ends)
     const leftPath = leftArcPathRef.current;
     const leftDot = leftArcDotRef.current;
     const rightPath = rightArcPathRef.current;
@@ -884,7 +873,6 @@ export default function App() {
     const footerMarkers = rootRef.current.querySelectorAll('.footer-marker');
     const footerLength = footerRoute.getTotalLength();
     let footerProgress = 0.16;
-
 
     const tickArcs = (_time, deltaTime) => {
       const dtFactor = Math.min((deltaTime || 16.67) / 16.67, 3);
@@ -932,7 +920,6 @@ export default function App() {
     };
   }, []);
 
-  // Rolling number + progress bar animation for the #e7e5dc metrics section
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const numberEl = statNumberRef.current;
@@ -977,7 +964,6 @@ export default function App() {
     };
   }, [activeStatIndex]);
 
-  // Smooth GSAP slide transition for the Supply & Export carousel
   useEffect(() => {
     const track = carouselTrackRef.current;
     if (!track || !track.children.length) return;
@@ -1054,7 +1040,6 @@ export default function App() {
   return (
     <div ref={rootRef} className="min-h-screen bg-[#f0efe9] text-slate-800">
       {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
-      {/* Smart Sticky Floating Header (Shows on Scroll Up) */}
       <header
         ref={headerRef}
         className="hero-header pointer-events-none fixed inset-x-0 top-0 z-50 mx-auto w-full max-w-[92%] pt-5 sm:pt-7 md:max-w-[82%] lg:max-w-[76%]"
@@ -1075,7 +1060,6 @@ export default function App() {
             </span>
           </a>
 
-          {/* Desktop Navigation Links */}
           <nav className="hidden items-center gap-6 text-sm font-medium text-slate-700 lg:flex">
             {navLinks.map((item) => (
               <a
@@ -1090,7 +1074,6 @@ export default function App() {
             ))}
           </nav>
 
-          {/* Right CTA & Mobile Menu Toggle */}
           <div className="flex items-center gap-2">
             <a
               href="#quote"
@@ -1124,7 +1107,6 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
           <div className="pointer-events-auto mt-2 rounded-2xl bg-white/95 p-4 shadow-xl ring-1 ring-slate-200/80 backdrop-blur-md lg:hidden">
             <nav className="flex flex-col space-y-2 text-sm font-medium text-slate-700">
@@ -1165,18 +1147,22 @@ export default function App() {
         <div className="p-4">
           <section
             aria-label="Hero"
-            className="relative flex min-h-[calc(100vh-2rem)] w-full flex-col justify-between overflow-hidden rounded-xl bg-cover bg-[60%_center] bg-no-repeat sm:min-h-[calc(100vh-3rem)] sm:bg-center lg:min-h-[calc(100vh-2rem)]"
-            style={{ backgroundImage: "url('/images/san_b.jpg')" }}
+            className="relative flex min-h-[calc(100vh-2rem)] w-full flex-col justify-between overflow-hidden rounded-xl bg-slate-950 sm:min-h-[calc(100vh-3rem)] lg:min-h-[calc(100vh-2rem)]"
           >
+            <img
+              src="/images/san_b.jpg"
+              alt="Sans Export coco broom sticks transport truck"
+              fetchPriority="high"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[60%_center] sm:object-center"
+            />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/75 via-slate-950/35 to-transparent"
             />
             <div aria-hidden="true" className="h-16 sm:h-20" />
 
-            {/* Hero Bottom Content */}
             <div className="relative z-20 mx-auto w-full max-w-[90%] pb-10 pt-14 sm:pb-14 lg:pb-16">
-              {/* Top Feature Highlights */}
               <div className="hero-content-stagger mb-7 flex flex-wrap items-center gap-6 sm:gap-8">
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-[#f0efe9] ring-1 ring-white/25 backdrop-blur-sm">
@@ -1226,7 +1212,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Hero Heading */}
               <h1 className="max-w-2xl text-3xl font-semibold leading-[1.12] tracking-tight text-[#f0efe9] sm:text-5xl lg:text-[3.35rem]">
                 {HERO_TITLE.split(' ').map((word, index) => (
                   <span key={index} className="hero-word mr-[0.26em] inline-block">
@@ -1235,7 +1220,6 @@ export default function App() {
                 ))}
               </h1>
 
-              {/* Hero CTA Buttons */}
               <div className="hero-content-stagger mt-7 flex flex-col items-stretch gap-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <a
                   href="#quote"
@@ -1265,14 +1249,12 @@ export default function App() {
               </div>
             </div>
 
-            {/* Bottom-Right Cutout Corner Box */}
             <div className="hero-content-stagger relative z-30 mt-4 hidden flex-col items-end md:absolute md:bottom-0 md:right-0 md:mt-0 md:flex">
               <span className="mb-3 pr-6 text-[10px] font-medium uppercase tracking-[0.2em] text-[#f0efe9]/85">
                 Scroll to Discover
               </span>
 
               <div className="relative w-[290px] rounded-tl-3xl bg-[#f0efe9] p-6 lg:w-[320px] lg:p-7">
-                {/* Smooth inverted corner fillet (top-right) */}
                 <svg
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-5 right-0 h-5 w-5 text-white"
@@ -1281,7 +1263,6 @@ export default function App() {
                 >
                   <path d="M20 20H0C11.046 20 20 11.046 20 0V20Z" />
                 </svg>
-
 
                 <svg
                   aria-hidden="true"
@@ -1339,7 +1320,6 @@ export default function App() {
                       and distribution across India and overseas.
                     </p>
 
-                    {/* Stat Card 1 */}
                     <div className="about-stat-card mt-6 flex items-center justify-between gap-4 rounded-2xl bg-[#e9e6dd] p-3.5 sm:gap-6 sm:p-4">
                       <svg
                         className="h-12 w-24 shrink-0 sm:h-14 sm:w-36 md:w-44"
@@ -1399,7 +1379,6 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Stat Card 2 */}
                     <div className="about-stat-card mt-4 flex items-center justify-between gap-6 rounded-2xl bg-[#e9e6dd] p-3">
                       <svg
                         className="h-14 w-36 shrink-0 sm:w-44"
@@ -1493,12 +1472,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* Supply Metrics Showcase Section (#e7e5dc) */}
         <section
           id="product"
           className="relative overflow-hidden bg-[#e7e5dc] py-10 text-[#292929] sm:py-32 lg:py-40"
         >
-          {/* Top-Left Exact #FFC200 Arc SVG */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 467 301"
@@ -1516,7 +1493,6 @@ export default function App() {
               strokeWidth="4"
             />
             <g ref={leftArcDotRef}>
-              {/* Floating rounded-square package icon */}
               <g transform="translate(-44, -54)">
                 <rect
                   x="0"
@@ -1554,7 +1530,6 @@ export default function App() {
             </g>
           </svg>
 
-          {/* Bottom-Right Exact #F0EFE9 Arc SVG */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 818 314"
@@ -1572,7 +1547,6 @@ export default function App() {
               strokeWidth="4"
             />
             <g ref={rightArcDotRef}>
-              {/* Floating rounded-square leaf / coco icon */}
               <g transform="translate(-18, -56)">
                 <rect
                   x="0"
@@ -1614,7 +1588,6 @@ export default function App() {
               className="mx-auto max-w-md text-sm leading-relaxed sm:text-base"
             />
 
-            {/* Giant Rolling Number */}
             <div className="page-text-reveal my-5 flex h-24 items-center justify-center overflow-hidden sm:my-14 sm:h-32">
               <div
                 ref={statNumberRef}
@@ -1631,7 +1604,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* 4 Interactive Metric Tabs */}
             <div
               role="tablist"
               aria-label="Supply metrics"
@@ -1657,14 +1629,12 @@ export default function App() {
               })}
             </div>
 
-            {/* Active Progress Track */}
             <div className="mx-auto mt-5 h-[2px] w-44 overflow-hidden rounded-full bg-[#d4d1c6]">
               <div ref={statProgressRef} className="h-full w-full bg-[#ffc200]" />
             </div>
           </div>
         </section>
 
-        {/* WHO WE SERVE Section */}
         <section
           id="supply"
           className="relative overflow-hidden py-10 md:py-20 text-[#292929] "
@@ -1681,9 +1651,7 @@ export default function App() {
             />
           </div>
 
-          {/* Staggered Cards over Sweeping #ffc200 Wave */}
           <div className="serve-grid relative mx-auto mt-8 max-w-[100%] sm:mt-16 lg:mt-20">
-            {/* Sweeping #ffc200 Wave Line Behind Cards */}
             <svg
               aria-hidden="true"
               viewBox="0 0 1440 420"
@@ -1729,14 +1697,12 @@ export default function App() {
           </div>
         </section>
 
-        {/* OUR PRODUCT & QUALITY Section */}
         <section
           id="quality"
           className="py-10 text-[#292929] sm:py-28 lg:py-32"
         >
           <div className="mx-auto max-w-[92%] sm:max-w-[90%]">
             <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
-              {/* Left Column */}
               <div className="lg:col-span-6">
                 <div className="quality-reveal inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#575650]">
                   <span className="h-1.5 w-1.5 rotate-45 bg-[#ffc200]" />
@@ -1761,7 +1727,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Column: Portrait Card with Overlay & Wave */}
               <div className="quality-reveal lg:col-span-5 lg:col-start-8">
                 <div className="quality-card-wrap relative h-[25rem] aspect-[4/4.6] w-full overflow-hidden rounded-2xl bg-[#222220] shadow-xl sm:rounded-3xl">
                   <img
@@ -1770,13 +1735,11 @@ export default function App() {
                     className="quality-parallax-img h-full w-full object-cover"
                   />
 
-                  {/* Top subtle dark scrim for legibility */}
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/10 to-slate-950/45"
                   />
 
-                  {/* Top-Left Glass Icon & Text Overlay */}
                   <div className="quality-glass-badge absolute left-5 top-5 right-5 flex items-center gap-3.5 sm:left-6 sm:top-6">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/30 backdrop-blur-md">
                       <svg
@@ -1801,7 +1764,6 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Bottom Frosted Wave + #ffc200 Curve + Ruler Ticks */}
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 400 160"
@@ -1838,26 +1800,21 @@ export default function App() {
           </div>
         </section>
 
-        {/* OUR PRODUCT Section with /images/product.jpg Background & Parallax Cards */}
         <section id="our-product" className="m-4">
           <div className="relative mx-auto flex min-h-[150vh] w-full flex-col justify-between overflow-hidden rounded-2xl text-[#f0efe9] sm:min-h-[115vh] sm:rounded-3xl lg:min-h-[115vh]">
-            {/* Parallax Background Image */}
             <img
               src="/images/product.jpg"
               alt=""
               aria-hidden="true"
               className="product-bg-img pointer-events-none absolute inset-0 h-full w-full object-cover"
             />
-            {/* Dark Readability Gradient Overlay */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-950/35 to-slate-950/65"
             />
 
-            {/* Top-Right Cutout Corner Box */}
             <div className="page-card-fade relative z-30 hidden md:absolute md:right-0 md:top-0 md:block">
               <div className="relative w-[270px] rounded-bl-3xl bg-[#f8f7f3] p-5 text-[#292929] lg:w-[300px] lg:p-6">
-                {/* Smooth inverted corner fillet (top-left) */}
                 <svg
                   aria-hidden="true"
                   className="pointer-events-none absolute -left-5 top-0 h-5 w-5 text-[#f8f7f3]"
@@ -1867,7 +1824,6 @@ export default function App() {
                   <path d="M20 0H0C11.046 0 20 8.954 20 20V0Z" />
                 </svg>
 
-                {/* Smooth inverted corner fillet (bottom-right) */}
                 <svg
                   aria-hidden="true"
                   className="pointer-events-none absolute -bottom-5 right-0 h-5 w-5 text-[#f8f7f3]"
@@ -1904,7 +1860,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Line connecting the moving card markers */}
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="100%"
@@ -1920,9 +1875,7 @@ export default function App() {
               />
             </svg>
 
-            {/* Inner Content */}
             <div className="relative z-20 mx-auto flex w-[92%] flex-1 flex-col py-16 sm:py-20 lg:py-24">
-              {/* Top-Left Intro */}
               <div className="max-w-lg">
                 <div className="product-text-reveal inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f0efe9]/85">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#ffc200]" />
@@ -1937,9 +1890,7 @@ export default function App() {
                 />
               </div>
 
-              {/* 3 Cards Matching Reference Design & Left/Right Scroll Motion */}
               <div className="mt-12 grid items-start gap-6 sm:grid-cols-2 lg:mt-16 lg:grid-cols-12 lg:gap-12">
-                {/* Card 1: Bottom-Left Cream Card */}
                 <div className="product-card-left page-card-fade relative flex min-h-[240px] flex-col justify-between rounded-lg bg-[#f0efe9] p-6 pb-9 text-[#292929] shadow-2xl lg:col-span-4 lg:mt-56">
                   <span
                     aria-hidden="true"
@@ -1989,7 +1940,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Card 2: Center Tall #ffc200 Chart Card */}
                 <div className="product-card-center page-card-fade relative flex min-h-[320px] flex-col justify-between rounded-lg bg-[#ffc200] p-6 pb-8 text-[#292929] shadow-2xl sm:min-h-[360px] lg:col-span-4 lg:mt-0">
                   <span
                     aria-hidden="true"
@@ -2043,7 +1993,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Card 3: Mid-Right Cream Card */}
                 <div className="product-card-right page-card-fade relative flex min-h-[240px] flex-col justify-between rounded-lg bg-[#f0efe9] p-6 pb-9 text-[#292929] shadow-2xl sm:col-span-2 lg:col-span-4 lg:mt-10">
                   <span
                     aria-hidden="true"
@@ -2081,7 +2030,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Bottom-Right Trust Badges */}
               <div className="page-text-reveal mt-auto flex flex-wrap items-center justify-center md:justify-end gap-6 pt-8 md:pt-20 text-xs text-[#f0efe9]/90 sm:gap-10">
                 <div className="flex items-center gap-2.5">
                   <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/25">
@@ -2119,13 +2067,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* Domestic Supply & Export Carousel Showcase Section */}
         <section
           id="supply-showcase"
           className="overflow-hidden bg-[#f4f2eb] py-10 text-[#292929] sm:py-28"
         >
           <div className="mx-auto max-w-[94%]">
-            {/* Top Header Row */}
             <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
               <div className="max-w-lg">
                 <ScrollRevealText
@@ -2137,7 +2083,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Metric Card (98.4%) */}
               <div className="page-card-reveal w-full md:max-w-[260px] rounded-xl bg-[#e7e5dc] p-6 shadow-sm">
                 <div className="flex items-start justify-between">
                   <svg className="h-8 w-24" viewBox="0 0 100 32" fill="none" aria-hidden="true">
@@ -2164,7 +2109,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Carousel Controls Bar */}
             <div className="page-text-reveal mt-8 md:mt-14 flex items-center justify-between pt-6">
               <span className="text-xs font-medium tabular-nums text-[#575650]">
                 0{activeSlide + 1} / 0{SUPPLY_SLIDES.length}
@@ -2209,7 +2153,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Full-Bleed Draggable Horizontal Track */}
           <div
             onPointerDown={handleCarouselPointerDown}
             onPointerUp={handleCarouselPointerUp}
@@ -2233,7 +2176,6 @@ export default function App() {
                       className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/15 to-slate-950/35"
                     />
 
-                    {/* Top Meta Row */}
                     <div className="relative z-10 flex items-start justify-between gap-4 p-5 text-xs text-[#f0efe9] sm:p-6">
                       <div className="flex items-center gap-2">
                         <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#ffc200] text-[#292929]">
@@ -2250,7 +2192,6 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Inset Bottom-Left Cream Content Card */}
                     <div className="relative z-10 m-3 mt-auto w-[88%] rounded-[10px] bg-[#f0efe9] p-5 text-[#292929] shadow-xl sm:m-4 sm:w-[74%] sm:p-6">
                       <h3 className="text-lg font-normal leading-snug tracking-tight text-[#292929] sm:text-xl">
                         {slide.title}
@@ -2277,13 +2218,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* Domestic Supply and Export Section */}
         <section
           id="domestic-export"
           className="pb-10 md:pb-20"
         >
           <div className="mx-auto max-w-[92%] sm:max-w-[90%]">
-            {/* Top Center Eyebrow & Intro */}
             <div className="mx-auto max-w-xl text-center">
               <div className="domestic-reveal inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#575650]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#ffc200]" />
@@ -2297,9 +2236,7 @@ export default function App() {
               />
             </div>
 
-            {/* 3-Column Asymmetric Layout */}
             <div className="mt-8 grid items-start gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-8">
-              {/* Left Column: Across India */}
               <div className="domestic-col-left lg:col-span-3">
                 <p className="page-text-reveal text-xs leading-relaxed text-[#575650]">
                   Bulk supply coordinated across India and overseas markets.
@@ -2342,10 +2279,8 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Center Column: Tall Photo Card + Overlapping Floating Badge & Dark Bar Stat */}
               <div className="relative lg:col-span-5">
                 <div className="relative">
-                  {/* Floating Top-Right #ffc200 Circle Badge */}
                   <div
                     aria-hidden="true"
                     className="absolute right-3 top-5 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-[#ffc200] text-[#292929] shadow-lg sm:h-12 sm:w-12 lg:-right-4 lg:top-6"
@@ -2368,7 +2303,6 @@ export default function App() {
                       className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/60 via-transparent to-slate-950/45"
                     />
 
-                    {/* Top-Left Glass Overlay */}
                     <div className="absolute left-5 top-5 right-14 flex items-center gap-3">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white ring-1 ring-white/25 backdrop-blur-md">
                         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -2384,7 +2318,6 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Overlapping Bottom Dark Equalizer Stat Box */}
                 <div className="domestic-bar-card page-card-reveal relative z-20 mx-auto -mt-14 w-[176px] rounded-xl bg-[#222220] p-5 text-center text-[#f0efe9] shadow-2xl">
                   <p className="text-2xl font-normal tracking-tight text-[#f0efe9]">100%</p>
                   <p className="mt-0.5 text-[11px] text-[#a8a69e]">Custom Specs</p>
@@ -2399,7 +2332,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Right Column: International Markets */}
               <div className="domestic-col-right lg:col-span-4 lg:pl-4">
                 <h3 className="page-text-reveal text-xl font-normal leading-snug tracking-tight text-[#292929] sm:text-2xl">
                   International markets
