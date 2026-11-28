@@ -1165,7 +1165,7 @@ export default function App() {
         <div className="p-4">
           <section
             aria-label="Hero"
-            className="relative flex min-h-[calc(100vh-2rem)] w-full flex-col justify-between overflow-hidden rounded-xl bg-cover bg-center bg-no-repeat sm:min-h-[calc(100vh-3rem)] lg:min-h-[calc(100vh-2rem)]"
+            className="relative flex min-h-[calc(100vh-2rem)] w-full flex-col justify-between overflow-hidden rounded-xl bg-cover bg-[60%_center] bg-no-repeat sm:min-h-[calc(100vh-3rem)] sm:bg-center lg:min-h-[calc(100vh-2rem)]"
             style={{ backgroundImage: "url('/images/san_b.jpg')" }}
           >
             <div
