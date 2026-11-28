@@ -1840,7 +1840,7 @@ export default function App() {
 
         {/* OUR PRODUCT Section with /images/product.jpg Background & Parallax Cards */}
         <section id="our-product" className="m-4">
-          <div className="relative mx-auto flex min-h-[150vh] w-full flex-col justify-between overflow-hidden rounded-2xl text-[#f0efe9] sm:min-h-[135vh] sm:rounded-3xl lg:min-h-[145vh]">
+          <div className="relative mx-auto flex min-h-[150vh] w-full flex-col justify-between overflow-hidden rounded-2xl text-[#f0efe9] sm:min-h-[115vh] sm:rounded-3xl lg:min-h-[115vh]">
             {/* Parallax Background Image */}
             <img
               src="/images/product.jpg"
