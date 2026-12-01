@@ -7,6 +7,7 @@ import ScrollRevealText from './components/ScrollRevealText';
 import LoadingScreen from './components/LoadingScreen';
 import ProductFaq from './components/ProductFaq';
 import CocoStickRoll from './components/CocoStickRoll';
+import CocoProcess from './components/CocoProcess';
 import SupplyRoutes from './components/SupplyRoutes';
 import QuoteSection from './components/QuoteSection';
 import SiteFooter from './components/SiteFooter';
@@ -2368,6 +2369,7 @@ export default function App() {
         </section>
         <ProductFaq />
         <CocoStickRoll />
+        <CocoProcess />
         <SupplyRoutes />
         <QuoteSection />
       </main>
