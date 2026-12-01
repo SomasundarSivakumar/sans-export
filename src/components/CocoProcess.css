@@ -197,10 +197,93 @@
   line-height: 1.25;
 }
 
-.coco-process__messages p:first-of-type {
+.coco-process__messages .coco-process__message--outgoing {
   justify-self: end;
   border-radius: 0.65rem 0.65rem 0.2rem 0.65rem;
   background: #d9f6c8;
+}
+
+.coco-process__client-feed {
+  height: min(19rem, 48svh);
+  overflow-y: auto;
+  padding: 0.65rem 0.7rem;
+  overflow-anchor: none;
+  scrollbar-width: thin;
+  scrollbar-color: #777168 transparent;
+}
+
+.coco-process__client-entry + .coco-process__client-entry {
+  margin-top: 0.55rem;
+}
+
+.coco-process__client-entry .coco-process__chat-topic {
+  display: table;
+  margin: 0 auto 0.5rem;
+}
+
+.coco-process__client-entry .coco-process__messages {
+  padding: 0;
+}
+
+.coco-process__client-entry .coco-process__messages p {
+  white-space: pre-wrap;
+  animation: none;
+}
+
+.coco-process__client-options {
+  display: grid;
+  gap: 0.2rem;
+  width: min(94%, 14rem);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.coco-process__client-options li {
+  border-radius: 0.4rem;
+  padding: 0.25rem 0.5rem;
+  background: #fff;
+  color: #095c52;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .coco-process__stage {
+    padding: 1.5rem 1rem;
+  }
+
+  .coco-process__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .coco-process--ride .coco-process__steps {
+    width: min(23rem, calc(100% - 1.5rem));
+  }
+
+  .coco-process__card.coco-process__chat {
+    width: min(100%, 23rem);
+  }
+
+  .coco-process__chat > .coco-process__phone {
+    padding: 5px;
+    transform: none;
+    box-shadow: 0 5px 0 #121d19, 0 10px 16px #0006;
+  }
+
+  .coco-process__phone-screen header {
+    padding: 0.5rem 0.65rem;
+  }
+
+  .coco-process__client-feed {
+    height: min(18rem, 42svh);
+    padding: 0.55rem 0.6rem;
+  }
+
+  .coco-process__composer {
+    padding: 0.35rem 0.55rem;
+  }
 }
 
 .coco-process__composer {
@@ -225,7 +308,11 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .coco-process__chat--playing .coco-process__messages p {
+  .coco-process__client-feed[data-playing='true'] .coco-process__client-entry {
+    animation: coco-message-arrive 240ms ease-out both;
+  }
+
+  .coco-process__chat--playing .coco-process__phone-screen > .coco-process__messages p {
     animation: coco-message-arrive 300ms 220ms ease-out both;
   }
 
@@ -233,7 +320,7 @@
     animation-delay: 580ms;
   }
 
-  .coco-process__chat--playing .coco-process__messages p:last-child {
+  .coco-process__chat--playing .coco-process__messages p:nth-of-type(3) {
     animation-delay: 920ms;
   }
 }

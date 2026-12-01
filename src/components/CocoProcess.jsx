@@ -2,20 +2,21 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import * as THREE from 'three';
+import ClientChat from './ClientChat';
 import './CocoProcess.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const steps = [
-  ['Client enquiry via WhatsApp'],
-  ['Admin Approval & Payment Terms'],
-  ['Dispatch Team Instructions'],
-  ['Truck & Driver Assignment'],
-  ['Loading Confirmation from Dispatch Team'],
-  ['Truck Weigh Machine Report to Admin'],
-  ['Final Invoice & E-Way Bill Generation and Sharing'],
-  ['Truck Driver & Client Information Sharing'],
-  ['Seamless Delivery', 'Coordinate arrival, hand over the consignment and confirm receipt with the client.', '/images/product-bundles.jpg'],
+  ['Place an Order on WhatsApp'],
+  ['Admin Reviews and Releases the Token'],
+  ['Dispatch Receives the Released Load'],
+  ['Assign a Vehicle and Driver'],
+  ['Driver Confirms Loading'],
+  ['Driver Submits Weighbridge Details'],
+  ['Approve the Invoice and Share the Waybill'],
+  ['Driver Shares Location with the Client'],
+  ['Confirm Delivery'],
 ];
 
 const stepLabels = ['1', '2', '3A', '3B', '4', '5', '6', '7', '8'];
@@ -39,84 +40,19 @@ const roadPoints = [
   [26, -1], [17, 8], [21, 20], [10, 28], [-3, 25],
 ];
 
-const chats = {
-  0: {
-    name: 'Sans Export',
-    status: 'Business · online',
-    topic: 'Client enquiry',
-    messages: [
-      'Hi, can you supply coconut broom sticks in bulk?',
-      'Yes, we supply bulk orders.',
-      'Please share your required stick length, quantity and delivery location.',
-    ],
-  },
-  2: {
-    name: 'Dispatch Team',
-    status: 'Sans Export · 3A',
-    topic: 'Dispatch Team Instructions',
-    messages: [
-      'Please prepare the approved order for dispatch.',
-      'Check the bundle count, packing and delivery address against the order.',
-      'Share the dispatch details and tracking reference once available.',
-    ],
-  },
-  3: {
-    name: 'Dispatch Team',
-    status: 'Sans Export · 3B',
-    topic: 'Truck & Driver Assignment',
-    messages: [
-      'Please assign a truck and driver for the approved load.',
-      'Truck and driver assigned. I’ll share the registration number and driver’s contact.',
-      'Thanks. Confirm the pickup time and share it with the loading team.',
-    ],
-  },
-  4: {
-    name: 'Dispatch Team',
-    status: 'Sans Export · 4',
-    topic: 'Loading Confirmation from Dispatch Team',
-    messages: [
-      'Loading is complete for the assigned truck.',
-      'The loaded bundle count matches the approved order.',
-      'Thanks. Send the truck to the weighbridge and share the report with Admin.',
-    ],
-  },
-  5: {
-    name: 'Admin',
-    status: 'Sans Export · 5',
-    topic: 'Truck Weigh Machine Report to Admin',
-    messages: [
-      'The truck has been weighed. Here’s the weighbridge report for the load.',
-      'The report lists the truck registration, gross weight, tare weight and net load weight.',
-      'Received. I’ll verify the weights against the dispatch record.',
-    ],
-  },
-  7: {
-    name: 'Dispatch Team',
-    status: 'Sans Export · 7',
-    topic: 'Truck Driver & Client Information Sharing',
-    messages: [
-      'We’ve shared the truck registration, driver contact and expected arrival with the client.',
-      'The driver has the delivery address, site contact and unloading instructions.',
-      'Please update the client if the arrival time changes.',
-    ],
-  },
-};
+const chatStages = [
+  'order', 'release', 'dispatch', 'assignment', 'loading', 'weighbridge', 'billing', 'location', 'delivery',
+];
+const chatNames = [
+  'Sans Export', 'Admin Desk', 'Dispatch Desk', 'Dispatch Desk', 'Driver Desk', 'Driver Desk', 'Sans Export', 'Sans Export', 'Sans Export',
+];
 
-function ProcessChat({ name, status, topic, messages }) {
+function ProcessChat({ index }) {
+  const name = chatNames[index];
   return (
     <div className="coco-process__phone">
       <div className="coco-process__phone-screen">
-        <header>
-          <span className="coco-process__chat-avatar" aria-hidden="true">{name[0]}</span>
-          <div>
-            <h3>{name}</h3>
-            <span>{status}</span>
-          </div>
-        </header>
-        <div className="coco-process__messages" aria-label={topic}>
-          <span className="coco-process__chat-topic">{topic}</span>
-          {messages.map((message) => <p key={message}>{message}</p>)}
-        </div>
+        <ClientChat stage={chatStages[index]} name={name} step={stepLabels[index]} />
         <div className="coco-process__composer" aria-hidden="true">
           <span>Type a message</span>
           <span>➤</span>
@@ -126,52 +62,6 @@ function ProcessChat({ name, status, topic, messages }) {
   );
 }
 
-const dashboards = {
-  1: {
-    section: 'Approvals',
-    rows: [
-      ['Order', 'Stick length, quantity, packing and destination', 'checklist'],
-      ['Payment', 'Quote, payment method and due dates', 'document'],
-    ],
-  },
-  6: {
-    section: 'Invoices',
-    rows: [
-      ['Invoice', 'Use the confirmed order and verified load details.', 'document'],
-      ['E-Way Bill', 'Enter the invoice and vehicle details.', 'truck'],
-      ['Sharing', 'Send both documents to the client and dispatch team.', 'share'],
-    ],
-  },
-};
-
-function ProcessDesktop({ title, index, dashboard }) {
-  return (
-    <div className="coco-process__monitor">
-      <div className="coco-process__dashboard">
-        <div className="coco-process__admin-bar">
-          <strong>Sans Export <span>{dashboard.section}</span></strong>
-          <span>Step {stepLabels[index]} of 8</span>
-        </div>
-        <div className="coco-process__monitor-screen">
-          <h3>{title}</h3>
-          <dl className="coco-process__admin-review">
-            {dashboard.rows.map(([label, detail, icon]) => (
-              <div key={label}>
-                <dt>
-                  <svg viewBox="18 18 92 92" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d={glyphs[icon]} />
-                  </svg>
-                  {label}
-                </dt>
-                <dd>{detail}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-    </div>
-  );
-}
 function createStopIcon(curve, marker, index) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 128;
@@ -327,7 +217,7 @@ export default function CocoProcess() {
     const cards = [...stage.querySelectorAll('.coco-process__card')];
     const motion = gsap.matchMedia();
 
-    motion.add('(prefers-reduced-motion: no-preference)', () => {
+    motion.add('(prefers-reduced-motion: no-preference) and (min-height: 360px)', () => {
       let renderer;
       try {
         renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -405,7 +295,7 @@ export default function CocoProcess() {
         });
         renderer.render(scene, camera);
         const opacity = fadeEase(active === 0 ? Math.min(popup.opacity, entrance) : popup.opacity);
-        for (const index of Object.keys(chats).map(Number)) {
+        for (let index = 0; index < cards.length; index++) {
           cards[index].classList.toggle('coco-process__chat--playing',
             active === index && opacity > 0 && ScrollTrigger.isInViewport(stage));
         }
@@ -436,6 +326,13 @@ export default function CocoProcess() {
         camera.aspect = clientWidth / clientHeight;
         camera.fov = camera.aspect < 0.85 ? 66 : 55;
         anchors = steps.map((_, index) => {
+          if (width <= 640) {
+            return {
+              inset: 12,
+              left: (width - cardWidth) / 2,
+              top: Math.max(12, height - cardHeight - 24),
+            };
+          }
           positionCamera(index / lastStop, 0);
           projected.copy(markers[index % lastStop]);
           projected.y += milestoneHeight * milestoneScale;
@@ -524,28 +421,10 @@ export default function CocoProcess() {
       <div ref={stageRef} className="coco-process__stage">
         <canvas ref={canvasRef} className="coco-process__canvas" aria-hidden="true" />
         <ol className="coco-process__steps">
-          {steps.map(([title, description, image], index) => (
-            chats[index] ? (
-              <li key={title} className="coco-process__card coco-process__chat">
-                <ProcessChat {...chats[index]} />
-              </li>
-            ) : dashboards[index] ? (
-              <li key={title} className="coco-process__card coco-process__approval">
-                <ProcessDesktop title={title} index={index} dashboard={dashboards[index]} />
-              </li>
-            ) : (
-              <li key={title} className="coco-process__card">
-                <img src={image} alt="" loading="lazy" />
-                <div>
-                  <p className="coco-process__position">
-                    Step {stepLabels[index]} of 8
-                    {index === lastStop && ' · Finish at start'}
-                  </p>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </div>
-              </li>
-            )
+          {steps.map(([title], index) => (
+            <li key={title} className="coco-process__card coco-process__chat" aria-label={title}>
+              <ProcessChat index={index} />
+            </li>
           ))}
         </ol>
       </div>

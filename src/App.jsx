@@ -198,6 +198,7 @@ export default function App() {
   const carouselTrackRef = useRef(null);
   const dragStartXRef = useRef(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isProcessActive, setIsProcessActive] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [activeStatIndex, setActiveStatIndex] = useState(2);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -1040,12 +1041,24 @@ export default function App() {
     }
   };
 
+  useEffect(() => {
+    const process = rootRef.current.querySelector('#process');
+    const observer = new IntersectionObserver(([entry]) => {
+      const isVisible = entry.isIntersecting;
+      setIsProcessActive(isVisible);
+      if (isVisible) setMobileMenuOpen(false);
+    });
+    observer.observe(process);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div ref={rootRef} className="min-h-screen bg-[#f0efe9] text-slate-800">
       {isLoading && <LoadingScreen onComplete={() => setIsLoading(false)} />}
       <header
         ref={headerRef}
         className="hero-header pointer-events-none fixed inset-x-0 top-0 z-50 mx-auto w-full max-w-[92%] pt-5 sm:pt-7 md:max-w-[82%] lg:max-w-[76%]"
+        style={isProcessActive ? { visibility: 'hidden' } : undefined}
       >
         <div className="pointer-events-auto relative flex items-center justify-between gap-6 rounded-full bg-white/95 px-5 py-2.5 shadow-xl shadow-purple-950/15 ring-1 ring-slate-200/80 backdrop-blur-md sm:px-7 sm:py-3">
           <a
