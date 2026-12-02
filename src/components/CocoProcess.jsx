@@ -24,6 +24,7 @@ const lastStop = steps.length - 1;
 const deliveryStart = (lastStop - 1) / lastStop;
 const milestoneHeight = 0.9;
 const milestoneScale = 0.74;
+const roadHalfWidth = 1.65;
 const glyphs = {
   checklist: 'M 42 28 H 86 Q 92 28 92 34 V 94 Q 92 100 86 100 H 42 Q 36 100 36 94 V 34 Q 36 28 42 28 Z M 48 57 L 59 68 L 81 46 M 49 83 H 79',
   chat: 'M 36 35 H 92 Q 101 35 101 44 V 76 Q 101 85 92 85 H 55 L 36 99 V 85 Q 27 85 27 76 V 44 Q 27 35 36 35 Z M 43 53 H 85 M 43 67 H 73',
@@ -35,6 +36,9 @@ const glyphs = {
   delivered: 'M 30 38 H 98 V 94 H 30 Z M 30 50 H 98 M 46 71 L 58 82 L 81 59',
 };
 const stopGlyphs = [null, 'checklist', 'chat', 'truck', 'crate', 'scale', 'document', 'share', 'delivered'];
+const milestoneDepartments = [
+  'Customer', 'Admin', 'Dispatch', 'Dispatch', 'Driver', 'Weighbridge', 'Accounts', 'Driver', 'Delivery',
+];
 const roadPoints = [
   [-5, 14], [-12, 2], [-6, -11], [8, -18], [21, -13],
   [26, -1], [17, 8], [21, 20], [10, 28], [-3, 25],
@@ -67,13 +71,13 @@ function createStopIcon(curve, marker, index) {
   canvas.width = canvas.height = 128;
   const context = canvas.getContext('2d');
 
-  context.fillStyle = index === 0 ? '#25d366' : '#ffc200';
+  context.fillStyle = index === 0 ? '#08783e' : '#ffc200';
   context.beginPath();
   context.arc(64, 64, 60, 0, Math.PI * 2);
   context.fill();
 
-  context.strokeStyle = index === 0 ? '#fff' : '#24221e';
-  context.lineWidth = 5.5;
+  context.strokeStyle = index === 0 ? '#fff' : '#141108';
+  context.lineWidth = 7.5;
   context.lineJoin = 'round';
   context.lineCap = 'round';
   if (index === 0) {
@@ -98,7 +102,7 @@ function createStopIcon(curve, marker, index) {
   rim.rotation.x = Math.PI / 2;
   const face = new THREE.Mesh(
     new THREE.CircleGeometry(0.209, 32),
-    new THREE.MeshStandardMaterial({ map: texture, alphaTest: 0.15, roughness: 0.48 }),
+    new THREE.MeshBasicMaterial({ map: texture, alphaTest: 0.15, fog: false }),
   );
   face.position.z = 0.038;
   icon.add(rim, face);
@@ -124,6 +128,27 @@ function createDeliveryRipples(marker) {
     return ring;
   });
 }
+function createMilestoneLabel(department) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 64;
+  const context = canvas.getContext('2d');
+  context.font = '900 54px sans-serif';
+  context.fillStyle = '#141108';
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+  context.fillText(department.toUpperCase(), 128, 32, 244);
+
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  const label = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.55, 0.15),
+    new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, fog: false }),
+  );
+  label.position.set(0, 0.677, 0.147);
+  return label;
+}
+
 function createRoad(scene, curve) {
   const sampleCount = 420;
   const positions = [];
@@ -135,7 +160,7 @@ function createRoad(scene, curve) {
     const tangent = curve.getTangentAt(index / sampleCount);
     const side = new THREE.Vector3(-tangent.z, 0, tangent.x);
     [-1, 1].forEach((direction, edge) => {
-      const vertex = point.clone().addScaledVector(side, direction * 1.65);
+      const vertex = point.clone().addScaledVector(side, direction * roadHalfWidth);
       positions.push(vertex.x, vertex.y, vertex.z);
       vertex.y = 0.06;
       edgePoints[edge].push(vertex);
@@ -155,10 +180,8 @@ function createRoad(scene, curve) {
   })));
 
   const gold = new THREE.MeshBasicMaterial({ color: 0xffc200 });
-  edgePoints.forEach((points) => {
-    const rail = new THREE.CatmullRomCurve3(points.slice(0, -1), true);
-    scene.add(new THREE.Mesh(new THREE.TubeGeometry(rail, sampleCount, 0.055, 5, true), gold));
-  });
+  const uninterruptedRail = new THREE.CatmullRomCurve3(edgePoints[1].slice(0, -1), true);
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(uninterruptedRail, sampleCount, 0.055, 5, true), gold));
 
   const dashCount = 94;
   const dashGeometry = new THREE.BoxGeometry(0.075, 0.028, 0.65);
@@ -173,7 +196,12 @@ function createRoad(scene, curve) {
   }
 
   const stone = new THREE.MeshStandardMaterial({ color: 0xe9e2cf, roughness: 0.86 });
-  const paintedCap = new THREE.MeshStandardMaterial({ color: 0xffc200, roughness: 0.6 });
+  const paintedCap = new THREE.MeshStandardMaterial({
+    color: 0xffc200,
+    emissive: 0xffc200,
+    emissiveIntensity: 0.38,
+    roughness: 0.6,
+  });
   const footing = new THREE.BoxGeometry(0.76, 0.1, 0.41);
   const stoneBody = new THREE.BoxGeometry(0.64, 0.58, 0.29);
   const capShape = new THREE.Shape();
@@ -184,12 +212,15 @@ function createRoad(scene, curve) {
   const stoneCap = new THREE.ExtrudeGeometry(capShape, { depth: 0.29, bevelEnabled: false });
   stoneCap.translate(0, 0.61, -0.145);
   const markers = [];
+  const firstStopLabel = createMilestoneLabel(milestoneDepartments[0]);
+  const deliveryLabel = createMilestoneLabel(milestoneDepartments[lastStop]);
+  deliveryLabel.visible = false;
   // The final stop shares the first stop's location and marker.
   for (let index = 0; index < lastStop; index++) {
     const progress = index / lastStop;
     const tangent = curve.getTangentAt(progress);
     const point = curve.getPointAt(progress);
-    point.addScaledVector(new THREE.Vector3(-tangent.z, 0, tangent.x), -1.65);
+    point.addScaledVector(new THREE.Vector3(-tangent.z, 0, tangent.x), -roadHalfWidth);
     const milestone = new THREE.Group();
     milestone.position.copy(point);
     milestone.rotation.y = Math.atan2(-tangent.x, -tangent.z);
@@ -199,21 +230,57 @@ function createRoad(scene, curve) {
     const body = new THREE.Mesh(stoneBody, stone);
     body.position.y = 0.32;
     milestone.add(base, body, new THREE.Mesh(stoneCap, paintedCap));
+    if (index === 0) {
+      milestone.add(firstStopLabel, deliveryLabel);
+    } else {
+      milestone.add(createMilestoneLabel(milestoneDepartments[index]));
+    }
     scene.add(milestone);
     markers.push(point);
   }
-  return markers;
+  const milestoneRail = new THREE.CatmullRomCurve3(edgePoints[0].slice(0, -1), true);
+  const railSides = 5;
+  const railGeometry = new THREE.TubeGeometry(milestoneRail, sampleCount, 0.055, railSides, true);
+  railGeometry.scale(1, 0.25, 1);
+  const colors = [];
+  for (let index = 0; index <= sampleCount; index++) {
+    const point = milestoneRail.getPointAt(index / sampleCount);
+    const distance = Math.sqrt(Math.min(...markers.map((marker) => point.distanceToSquared(marker))));
+    const opacity = THREE.MathUtils.lerp(0.25, 1, THREE.MathUtils.smoothstep(distance, 0.22, 0.85));
+    for (let side = 0; side <= railSides; side++) {
+      colors.push(1, 1, 1, opacity);
+    }
+  }
+  railGeometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 4));
+  scene.add(new THREE.Mesh(railGeometry, new THREE.MeshBasicMaterial({
+    color: gold.color,
+    transparent: true,
+    vertexColors: true,
+    depthWrite: false,
+  })));
+
+  return { markers, firstStopLabel, deliveryLabel };
 }
 
 export default function CocoProcess() {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
+  const introRef = useRef(null);
+  const summaryRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
     const canvas = canvasRef.current;
+    const intro = introRef.current;
+    const summary = summaryRef.current;
+    const summaryText = summary.querySelectorAll('h3, p');
+    const summaryCanvas = summary.querySelector('canvas');
+    const summaryContext = summaryCanvas.getContext('2d');
+    const introTitle = intro.querySelector('h2');
+    const introCanvas = intro.querySelector('canvas');
+    const introContext = introCanvas.getContext('2d');
     const cards = [...stage.querySelectorAll('.coco-process__card')];
     const motion = gsap.matchMedia();
 
@@ -238,7 +305,7 @@ export default function CocoProcess() {
         roadPoints.map(([x, z]) => new THREE.Vector3(x, 0, z)),
         true,
       );
-      const markers = createRoad(scene, curve);
+      const { markers, firstStopLabel, deliveryLabel } = createRoad(scene, curve);
       const ripples = createDeliveryRipples(markers[0]);
       scene.add(...ripples);
       const icons = steps.map((_, index) => createStopIcon(curve, markers[index % lastStop], index));
@@ -253,13 +320,53 @@ export default function CocoProcess() {
 
       const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 70);
       const progress = { value: 0 };
-      const popup = { opacity: 1, offset: 0 };
+      const popup = { opacity: 0, offset: 0 };
       const deliveryEffect = { value: 0 };
+      const introEffect = { value: 0 };
+      const summaryEffect = { value: 0 };
       const wrap = gsap.utils.wrap(0, 1);
       const clamp = gsap.utils.clamp(0, 1);
       const fadeEase = gsap.parseEase('power2.out');
       let visibleCards = [];
       let entrance = 0;
+
+      function drawIntroLine() {
+        if (!introContext) return;
+        const { width, height } = introCanvas;
+        introContext.clearRect(0, 0, width, height);
+        if (!introEffect.value) return;
+
+        introContext.save();
+        introContext.beginPath();
+        introContext.rect(0, 0, width * introEffect.value, height);
+        introContext.clip();
+        introContext.beginPath();
+        introContext.moveTo(width * 0.04, height * 0.7);
+        introContext.bezierCurveTo(width * 0.37, height * 0.7, width * 0.63, height * 0.3, width * 0.96, height * 0.3);
+        introContext.strokeStyle = '#b78200';
+        introContext.lineWidth = Math.max(2, height * 0.035);
+        introContext.lineCap = 'round';
+        introContext.setLineDash([width * 0.035, width * 0.027]);
+        introContext.stroke();
+        introContext.restore();
+      }
+
+      function drawSummaryRipples() {
+        if (!summaryContext) return;
+        const { width, height } = summaryCanvas;
+        summaryContext.clearRect(0, 0, width, height);
+        const radius = Math.min(width, height) * 0.55;
+        summaryContext.strokeStyle = '#b78200';
+        summaryContext.lineWidth = Math.max(1, width / 900);
+        for (let index = 0; index < 4; index++) {
+          const wave = clamp(summaryEffect.value * 1.5 - index * 0.18);
+          summaryContext.globalAlpha = Math.sin(wave * Math.PI) * 0.38;
+          summaryContext.beginPath();
+          summaryContext.arc(width / 2, height / 2, radius * (0.24 + wave * 0.76), 0, Math.PI * 2);
+          summaryContext.stroke();
+        }
+        summaryContext.globalAlpha = 1;
+      }
 
       function positionCamera(position, fraction) {
         const routePosition = wrap((position === 1 ? 0 : position) - 0.038);
@@ -271,8 +378,10 @@ export default function CocoProcess() {
         focus.x += heading.z * roadsideFraming;
         focus.z -= heading.x * roadsideFraming;
         const zoom = Math.sin(fraction * Math.PI);
-        camera.position.set(eye.x, 2.55 + zoom * 0.42, eye.z);
-        camera.lookAt(focus.x, 0.82, focus.z);
+        const mobile = width <= 640;
+        const eyeHeight = mobile ? 4.5 : 2.55;
+        camera.position.set(eye.x, eyeHeight + zoom * 0.42, eye.z);
+        camera.lookAt(focus.x, mobile ? 0 : 0.82, focus.z);
         camera.zoom = 1.12 - zoom * 0.14;
         camera.updateProjectionMatrix();
         camera.updateMatrixWorld();
@@ -284,8 +393,11 @@ export default function CocoProcess() {
         const fraction = stop - Math.floor(stop);
         positionCamera(position, fraction);
         const active = Math.round(stop);
+        const approachingDelivery = position > deliveryStart;
+        firstStopLabel.visible = !approachingDelivery;
+        deliveryLabel.visible = approachingDelivery;
         icons.forEach((icon, index) => {
-          icon.visible = index === 0 ? position <= deliveryStart : index !== lastStop || position > deliveryStart;
+          icon.visible = index === 0 ? !approachingDelivery : index !== lastStop || approachingDelivery;
         });
         ripples.forEach((ring, index) => {
           const wave = clamp((deliveryEffect.value - index * 0.2) / 0.8);
@@ -314,6 +426,8 @@ export default function CocoProcess() {
           autoAlpha: opacity,
         });
         visibleCards = [active];
+        drawIntroLine();
+        drawSummaryRipples();
       }
 
       function resize() {
@@ -330,7 +444,7 @@ export default function CocoProcess() {
             return {
               inset: 12,
               left: (width - cardWidth) / 2,
-              top: Math.max(12, height - cardHeight - 24),
+              top: Math.max(12, (height - cardHeight) * 0.64),
             };
           }
           positionCamera(index / lastStop, 0);
@@ -349,11 +463,19 @@ export default function CocoProcess() {
           };
         });
         renderer.setSize(clientWidth, clientHeight, false);
+        const pixelRatio = renderer.getPixelRatio();
+        introCanvas.width = Math.round(introCanvas.clientWidth * pixelRatio);
+        introCanvas.height = Math.round(introCanvas.clientHeight * pixelRatio);
+        summaryCanvas.width = Math.round(clientWidth * pixelRatio);
+        summaryCanvas.height = Math.round(clientHeight * pixelRatio);
         draw();
       }
 
       section.classList.add('coco-process--ride');
       gsap.set(cards, { autoAlpha: 0 });
+      gsap.set(canvas, { autoAlpha: 0 });
+      gsap.set(summary, { autoAlpha: 0 });
+      gsap.set(summaryText, { autoAlpha: 0, y: 16 });
       resize();
       const observer = new ResizeObserver(resize);
       observer.observe(stage);
@@ -373,14 +495,21 @@ export default function CocoProcess() {
         scrollTrigger: {
           trigger: stage,
           start: 'top top',
-          end: () => '+=' + Math.round(stage.clientHeight * 8),
+          end: () => '+=' + Math.round(stage.clientHeight * 10),
           pin: true,
           scrub: 0.65,
           invalidateOnRefresh: true,
         },
       });
       const hold = {};
-      timeline.to(hold, { duration: 0.45 });
+      timeline
+        .from(introTitle, { y: 18, duration: 0.35, ease: 'power2.out' })
+        .to(introEffect, { value: 1, duration: 0.45, ease: 'power2.out' }, '<')
+        .to(hold, { duration: 0.25 })
+        .to(intro, { autoAlpha: 0, duration: 0.4, ease: 'power2.out' })
+        .to(canvas, { autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, '<')
+        .to(popup, { opacity: 1, duration: 0.28, ease: 'power2.out' }, '<0.2')
+        .to(hold, { duration: 0.45 });
       for (let index = 1; index <= lastStop; index++) {
         const driveDuration = index === lastStop ? 1.25 : 0.68;
         timeline.to(popup, { opacity: 0, offset: -20, duration: 0.16, ease: 'none' })
@@ -392,11 +521,26 @@ export default function CocoProcess() {
         }
         timeline.to(hold, { duration: 0.45 });
       }
+      timeline
+        .to(popup, { opacity: 0, duration: 0.25 })
+        .to(canvas, { autoAlpha: 0, duration: 0.4 }, '<')
+        .to(summary, { autoAlpha: 1, duration: 0.4 }, '<0.12')
+        .to(summaryEffect, { value: 1, duration: 1, ease: 'none' }, '<')
+        .to(summaryText, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.32,
+          stagger: 0.26,
+          ease: 'power2.out',
+        }, '<0.16');
 
       return () => {
         observer.disconnect();
         // matchMedia reverts the timeline and its pin before this cleanup runs.
         gsap.set(cards, { clearProps: 'opacity,visibility,transform' });
+        gsap.set([canvas, intro, summary], { clearProps: 'opacity,visibility' });
+        gsap.set(summaryText, { clearProps: 'opacity,visibility,transform' });
+        gsap.set(introTitle, { clearProps: 'opacity,visibility,transform' });
         cards.forEach((card) => card.classList.remove('coco-process__chat--playing'));
         overlay.style.removeProperty('left');
         overlay.style.removeProperty('top');
@@ -417,16 +561,26 @@ export default function CocoProcess() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="process" className="coco-process" aria-label="Coco broom stick process">
+    <section ref={sectionRef} id="process" className="coco-process" aria-labelledby="process-title">
       <div ref={stageRef} className="coco-process__stage">
         <canvas ref={canvasRef} className="coco-process__canvas" aria-hidden="true" />
+        <div ref={introRef} className="coco-process__intro">
+          <h2 id="process-title">Our Process</h2>
+          <canvas className="coco-process__intro-line" aria-hidden="true" />
+        </div>
         <ol className="coco-process__steps">
           {steps.map(([title], index) => (
             <li key={title} className="coco-process__card coco-process__chat" aria-label={title}>
+              <p className="coco-process__mobile-step">{title}</p>
               <ProcessChat index={index} />
             </li>
           ))}
         </ol>
+        <div ref={summaryRef} className="coco-process__summary">
+          <canvas className="coco-process__summary-ripples" aria-hidden="true" />
+          <h3>Delivery confirmed</h3>
+          <p>The driver confirms delivery in WhatsApp, and the order is marked as delivered.</p>
+        </div>
       </div>
     </section>
   );
