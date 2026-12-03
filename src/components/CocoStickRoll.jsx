@@ -359,7 +359,7 @@ export default function CocoStickRoll() {
           {modelReady ? (
             <span className="sr-only">3D animation of a coco-stick bundle loading onto a lorry</span>
           ) : (
-            <img src="/images/product-bundles.jpg" alt="Bundle of processed coconut broom sticks" loading="lazy" className="h-full w-full object-cover" />
+            <img src="/images/stacked-coco-stick-bundles.jpg" alt="Stacks of tied coconut broom stick bundles" loading="lazy" className="h-full w-full object-cover" />
           )}
         </div>
       </div> */}
@@ -377,7 +377,7 @@ export default function CocoStickRoll() {
 
         <div className="delivery-grid relative z-10 mx-auto mt-6 grid max-w-7xl grid-cols-2 items-center gap-3 sm:mt-10 sm:gap-5">
           <figure className="delivery-photo relative z-10 col-span-2 overflow-hidden rounded-2xl bg-[#d9c9a9] shadow-[0_18px_42px_-18px_#66553285]">
-            <img src="/images/product-bundles.jpg" alt="Tied bundles of processed coconut broom sticks" loading="lazy" className="aspect-[4/3] w-full object-cover md:aspect-[5/6]" />
+            <img src="/images/stacked-coco-stick-bundles.jpg" alt="Tied bundles of processed coconut broom sticks" loading="lazy" className="aspect-[4/3] w-full object-cover md:aspect-[5/6]" />
           </figure>
 
           {deliveryCards.map(({ title, description, icon }, index) => (

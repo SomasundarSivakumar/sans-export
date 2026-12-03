@@ -6,9 +6,9 @@ const routes = [
     subtitle: 'Domestic supply',
     description: 'Broom manufacturers, wholesalers, and distributors looking to source processed coco broom sticks in bulk.',
     steps: [
-      { label: 'Order confirmed', image: '/images/about_1.jpg', alt: 'Coco broom sticks being checked by hand' },
-      { label: 'Packed in bundles', image: '/images/product-bundles.jpg', alt: 'Tied bundles of processed coco broom sticks' },
-      { label: 'Road dispatch', image: '/images/hero_san.jpg', alt: 'Loaded lorry transporting coco-stick bundles' },
+      { label: 'Order confirmed', image: '/images/weighing-coco-sticks.jpg', alt: 'Workers carrying a bundle of coco broom sticks to a scale' },
+      { label: 'Packed in bundles', image: '/images/stacked-coco-stick-bundles.jpg', alt: 'Tied bundles of processed coco broom sticks' },
+      { label: 'Road dispatch', image: '/images/road-dispatch.jpg', alt: 'Workers preparing a covered lorry for road dispatch' },
     ],
   },
   {
@@ -16,8 +16,8 @@ const routes = [
     subtitle: 'Export consignments',
     description: 'Importers and distributors looking to source processed coco broom sticks from India.',
     steps: [
-      { label: 'Order confirmed', image: '/images/hero-coco-sticks.jpg', alt: 'Processed coco broom stick bundles ready for order review' },
-      { label: 'Export packing', image: '/images/product.jpg', alt: 'Tied coco-stick bundles staged in a warehouse' },
+      { label: 'Order confirmed', image: '/images/coco-stick-workshop.jpg', alt: 'Worker holding a bundle of coco broom sticks in the workshop' },
+      { label: 'Export packing', image: '/images/export-packed-bundles.jpg', alt: 'Wrapped bundles stacked inside a warehouse' },
       { label: 'Shipped from India', image: '/images/export-cargo-ship.jpg', alt: 'Container ship departing an Indian port' },
     ],
     exportRoute: true,

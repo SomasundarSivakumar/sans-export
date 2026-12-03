@@ -18,11 +18,11 @@ const HERO_TITLE = 'Processed Coco Broom Sticks for India and Overseas';
 const ABOUT_TEXT =
   'We serve businesses that source coconut broom sticks for manufacturing, wholesale, and distribution. Whether you need a bulk shipment within India or an export consignment, we can discuss your product specifications, packing preferences, and delivery requirements before confirming your order.';
 const ABOUT_IMAGES = [
-  { src: '/images/about_1.jpg', alt: 'Processed coco broom sticks sorting and grading' },
-  { src: '/images/about_2.jpg', alt: 'Bundled coconut leaf midrib broom sticks' },
-  { src: '/images/about_3.jpg', alt: 'Export-grade coco broom stick bundles' },
-  { src: '/images/about_4.jpg', alt: 'Bulk packaging of processed coco broom sticks' },
-  { src: '/images/about_5.jpg', alt: 'Domestic and international shipment preparation' },
+  { src: '/images/coco-stick-sorting.jpg', alt: 'Workers sorting and tying coco broom sticks' },
+  { src: '/images/coco-stick-length.jpg', alt: 'Worker holding a tall bundle of coconut broom sticks outdoors' },
+  { src: '/images/export-packed-bundles.jpg', alt: 'Wrapped bundles stacked inside a warehouse' },
+  { src: '/images/weighing-coco-sticks.jpg', alt: 'Workers carrying coco broom sticks to a weighing scale' },
+  { src: '/images/stacked-coco-stick-bundles.jpg', alt: 'Tied coco broom stick bundles stacked outdoors' },
 ];
 const SUPPLY_STATS = [
   { label: 'Bundles Supplied', value: '3.258.254+' },
@@ -147,7 +147,7 @@ const SUPPLY_SLIDES = [
     description:
       'Serving broom manufacturers, wholesalers, and distributors looking to source processed coco broom sticks in bulk.',
     tag: 'Pan-India Dispatch',
-    image: '/images/about_1.jpg',
+    image: '/images/coco-stick-sorting.jpg',
   },
   {
     category: 'International Markets',
@@ -157,7 +157,7 @@ const SUPPLY_SLIDES = [
     description:
       'Connecting importers and international distributors with consistent processed coconut broom sticks from India.',
     tag: 'Export Ready',
-    image: '/images/about_3.jpg',
+    image: '/images/export-packed-bundles.jpg',
   },
   {
     category: 'Specifications',
@@ -167,7 +167,7 @@ const SUPPLY_SLIDES = [
     description:
       'Discuss your preferred stick length, order quantity, and packing preferences before confirming your shipment.',
     tag: 'Custom Specs',
-    image: '/images/about_4.jpg',
+    image: '/images/weighing-coco-sticks.jpg',
   },
   {
     category: 'Bulk Orders',
@@ -177,7 +177,7 @@ const SUPPLY_SLIDES = [
     description:
       'Prepared for manufacturing traditional coconut brooms for courtyards, outdoor areas, and rough surfaces.',
     tag: 'Wholesale Supply',
-    image: '/images/about_5.jpg',
+    image: '/images/stacked-coco-stick-bundles.jpg',
   },
 ];
 
@@ -1744,7 +1744,7 @@ export default function App() {
               <div className="quality-reveal lg:col-span-5 lg:col-start-8">
                 <div className="quality-card-wrap relative h-[25rem] aspect-[4/4.6] w-full overflow-hidden rounded-2xl bg-[#222220] shadow-xl sm:rounded-3xl">
                   <img
-                    src="/images/product-bundles.jpg"
+                    src="/images/stacked-coco-stick-bundles.jpg"
                     alt="Processed Coco Broom Sticks prepared for bulk supply"
                     className="quality-parallax-img h-full w-full object-cover"
                   />
@@ -1817,10 +1817,10 @@ export default function App() {
         <section id="our-product" className="m-4">
           <div className="relative mx-auto flex min-h-[150vh] w-full flex-col justify-between overflow-hidden rounded-2xl text-[#f0efe9] sm:min-h-[115vh] sm:rounded-3xl lg:min-h-[115vh]">
             <img
-              src="/images/product.jpg"
+              src="/images/road-dispatch.jpg"
               alt=""
               aria-hidden="true"
-              className="product-bg-img pointer-events-none absolute inset-0 h-full w-full object-cover"
+              className="product-bg-img pointer-events-none absolute inset-0 h-full w-full object-cover object-right lg:object-center"
             />
             <div
               aria-hidden="true"
@@ -2308,8 +2308,8 @@ export default function App() {
 
                   <div className="page-card-reveal relative aspect-[4/4.8] w-full overflow-hidden rounded-2xl bg-[#222220] shadow-2xl">
                     <img
-                      src="/images/hero-coco-sticks.jpg"
-                      alt="Export-grade processed coconut broom stick bundles"
+                      src="/images/export-packed-bundles.jpg"
+                      alt="Wrapped bundles stacked for export packing"
                       className="h-full w-full object-cover"
                     />
                     <div
